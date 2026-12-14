@@ -5,6 +5,13 @@ toggle.addEventListener("click", () => {
   const open = links.classList.toggle("is-open");
   toggle.setAttribute("aria-expanded", String(open));
 });
+// Close the menu after choosing a link, or when going back to desktop width
+const closeMenu = () => {
+  links.classList.remove("is-open");
+  toggle.setAttribute("aria-expanded", "false");
+};
+links.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+window.matchMedia("(min-width: 1025px)").addEventListener("change", (e) => { if (e.matches) closeMenu(); });
 
 // Sale countdown — starts at 3 days 12 hours 45 minutes from page load
 const saleEnd = Date.now() + ((3 * 24 + 12) * 60 + 45) * 60 * 1000;
